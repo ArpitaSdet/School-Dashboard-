@@ -7,7 +7,8 @@ import {
   AlertTriangle, 
   CheckCircle2, 
   Sparkles,
-  Users
+  Users,
+  Plus
 } from 'lucide-react';
 import { storageService } from '../../services/storageService';
 import { useAuth } from '../../context/AuthContext';
@@ -15,6 +16,7 @@ import { School } from '../../types';
 import { StatusChip } from '../../components/common/StatusChip';
 import { ScoreRing } from '../../components/common/ScoreRing';
 import { EligibilityModal } from '../../components/school/EligibilityModal';
+import { AddSchoolModal } from '../../components/school/AddSchoolModal';
 
 export const PartnerSchools: React.FC = () => {
   const { activePartnerId } = useAuth();
@@ -22,6 +24,7 @@ export const PartnerSchools: React.FC = () => {
     storageService.getSchools().filter(s => s.partnerId === activePartnerId)
   );
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
+  const [showAddModal, setShowAddModal] = useState<boolean>(false);
 
   const refreshList = () => {
     setSchools(storageService.getSchools().filter(s => s.partnerId === activePartnerId));
@@ -45,9 +48,18 @@ export const PartnerSchools: React.FC = () => {
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 Physical Infrastructure & Safety Audit
               </span>
-              <span className="bg-sky-100 text-sky-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-sky-200">
-                Avg Readiness: {avgReadiness}%
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="bg-sky-100 text-sky-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-sky-200">
+                  Avg Readiness: {avgReadiness}%
+                </span>
+                <button
+                  onClick={() => setShowAddModal(true)}
+                  className="px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer ml-2"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Onboard School</span>
+                </button>
+              </div>
             </div>
             <h2 className="text-xl font-bold text-slate-800 tracking-tight">
               Assigned Schools & Lab Setup Readiness
@@ -250,6 +262,17 @@ export const PartnerSchools: React.FC = () => {
           );
         })}
       </div>
+
+      {showAddModal && (
+        <AddSchoolModal
+          isOpen={true}
+          onClose={() => setShowAddModal(false)}
+          defaultPartnerId={activePartnerId}
+          onSaved={() => {
+            refreshList();
+          }}
+        />
+      )}
 
       {selectedSchool && (
         <EligibilityModal

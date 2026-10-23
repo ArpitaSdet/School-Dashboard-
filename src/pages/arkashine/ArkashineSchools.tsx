@@ -3,7 +3,8 @@ import {
   Search, 
   AlertTriangle, 
   ShieldCheck, 
-  Clock
+  Clock,
+  Plus
 } from 'lucide-react';
 import { School } from '../../types';
 import { storageService } from '../../services/storageService';
@@ -11,6 +12,7 @@ import { StatusChip } from '../../components/common/StatusChip';
 import { ScoreRing } from '../../components/common/ScoreRing';
 import { EligibilityModal } from '../../components/school/EligibilityModal';
 import { SchoolTimelineModal } from '../../components/heatmap/SchoolTimelineModal';
+import { AddSchoolModal } from '../../components/school/AddSchoolModal';
 
 interface ArkashineSchoolsProps {
   onOpenDayHistory: (schoolId: string, day: number) => void;
@@ -22,6 +24,7 @@ export const ArkashineSchools: React.FC<ArkashineSchoolsProps> = ({ onOpenDayHis
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSchoolForEligibility, setSelectedSchoolForEligibility] = useState<School | null>(null);
   const [selectedSchoolForTimeline, setSelectedSchoolForTimeline] = useState<string | null>(null);
+  const [showAddModal, setShowAddModal] = useState<boolean>(false);
 
   const refreshList = () => {
     setSchools(storageService.getSchools());
@@ -47,6 +50,16 @@ export const ArkashineSchools: React.FC<ArkashineSchoolsProps> = ({ onOpenDayHis
           <p className="text-xs text-slate-500 mt-0.5">
             Manage school lab onboarding, eligibility gating, and cohort lifecycle pipeline.
           </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="px-4 py-2 bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add New School</span>
+          </button>
         </div>
 
         {/* Search & Filter */}
@@ -202,6 +215,16 @@ export const ArkashineSchools: React.FC<ArkashineSchoolsProps> = ({ onOpenDayHis
       </div>
 
       {/* Modals */}
+      {showAddModal && (
+        <AddSchoolModal
+          isOpen={true}
+          onClose={() => setShowAddModal(false)}
+          onSaved={() => {
+            refreshList();
+          }}
+        />
+      )}
+
       {selectedSchoolForEligibility && (
         <EligibilityModal
           school={selectedSchoolForEligibility}
