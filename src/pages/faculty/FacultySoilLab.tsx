@@ -15,12 +15,13 @@ import {
   Check
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { storageService } from '../../services/storageService';
+import { storageService, useSchools, useSchool, useSoilSamples, useCampaigns } from '../../services/storageService';
 import { SoilSample, Campaign } from '../../types';
 
 export const FacultySoilLab: React.FC = () => {
-  const { activeSchoolId } = useAuth();
-  const school = storageService.getSchool(activeSchoolId) || storageService.getSchools()[0];
+  const { activeSchoolId, setActiveSchoolId } = useAuth();
+  const schools = useSchools();
+  const school = useSchool(activeSchoolId) || schools.find(s => s.id === activeSchoolId) || schools[0] || storageService.getSchools()[0];
 
   const currentCohortDay = school?.currentDay || 20;
   const isTheoryPhase = currentCohortDay <= 5;
@@ -28,9 +29,20 @@ export const FacultySoilLab: React.FC = () => {
   // Active Tab: 'campaigns' (Village Outreach & 1000 Farmers) vs 'samples' (Individual Soil Tests)
   const [activeTab, setActiveTab] = useState<'campaigns' | 'samples'>('campaigns');
 
-  // Existing data
-  const [samples, setSamples] = useState<SoilSample[]>(storageService.getSoilSamples(school.id));
-  const [campaigns, setCampaigns] = useState<Campaign[]>(storageService.getCampaigns(school.id));
+  // Real-time hooks: Automatically syncs across tabs and school dashboard
+  const liveSamples = useSoilSamples(school?.id);
+  const liveCampaigns = useCampaigns(school?.id);
+
+  const [samples, setSamples] = useState<SoilSample[]>(liveSamples);
+  const [campaigns, setCampaigns] = useState<Campaign[]>(liveCampaigns);
+
+  React.useEffect(() => {
+    setSamples(liveSamples);
+  }, [liveSamples]);
+
+  React.useEffect(() => {
+    setCampaigns(liveCampaigns);
+  }, [liveCampaigns]);
 
   // Search & Toast
   const [searchQuery, setSearchQuery] = useState('');
@@ -171,6 +183,25 @@ export const FacultySoilLab: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
+      {/* Real-time Campus Selector */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="font-extrabold text-slate-800">Scientific Lab Campus:</span>
+          <span className="text-slate-600 font-semibold">{school?.name} ({school?.code})</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-slate-500 font-bold">Switch School Lab:</span>
+          <select
+            value={school?.id}
+            onChange={(e) => setActiveSchoolId(e.target.value)}
+            className="font-bold bg-slate-50 text-slate-800 border border-slate-300 rounded-lg px-2.5 py-1 cursor-pointer"
+          >
+            {schools.map(s => (
+              <option key={s.id} value={s.id}>{s.code}: {s.name} ({s.city})</option>
+            ))}
+          </select>
+        </div>
+      </div>
       
       {/* Toast Notice */}
       {toastNotice && (

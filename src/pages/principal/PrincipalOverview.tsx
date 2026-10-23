@@ -12,7 +12,14 @@ import {
   BookOpen
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { storageService } from '../../services/storageService';
+import { 
+  storageService, 
+  useSchools, 
+  useSchool, 
+  useDailyLogs, 
+  useStudents, 
+  useSoilSamples 
+} from '../../services/storageService';
 import { CURRICULUM_MODULES } from '../../data/modulesData';
 
 interface PrincipalOverviewProps {
@@ -23,11 +30,84 @@ interface PrincipalOverviewProps {
 export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
   onNavigateTab
 }) => {
-  const { activeSchoolId } = useAuth();
-  const school = storageService.getSchool(activeSchoolId) || storageService.getSchools()[0];
-  const logs = storageService.getDailyLogs(school.id);
-  const students = storageService.getStudents(school.id);
-  const samples = storageService.getSoilSamples(school.id);
+  const { activeSchoolId, setActiveSchoolId } = useAuth();
+  const schools = useSchools();
+  const school = useSchool(activeSchoolId) || schools.find(s => s.id === activeSchoolId) || schools[0] || storageService.getSchools()[0];
+  const logs = useDailyLogs(school?.id);
+  const students = useStudents(school?.id);
+  const samples = useSoilSamples(school?.id);
+
+  // Real-time live test triggers
+  const handleToggleTodayLog = () => {
+    if (!school) return;
+    const currentStatus = todayLog?.status;
+    const newStatus = currentStatus === 'On_Time' ? 'Missing' : 'On_Time';
+
+    if (todayLog) {
+      storageService.saveDailyLog({
+        ...todayLog,
+        status: newStatus,
+        submittedAt: newStatus === 'On_Time' ? new Date().toISOString() : undefined
+      });
+    } else {
+      storageService.saveDailyLog({
+        id: `LOG-${school.id}-D${school.currentDay}`,
+        schoolId: school.id,
+        date: new Date().toISOString().split('T')[0],
+        dayNumber: school.currentDay,
+        facultyId: 'USR-FAC-01',
+        facultyName: school.facultyName || 'Faculty In-Charge',
+        moduleNumber: Math.min(6, Math.ceil(school.currentDay / 4.5)),
+        moduleTitle: 'Module: Hands-on Soil Testing',
+        topicsCovered: ['Daily Hands-on Soil Testing & Student Practical'],
+        sessionType: 'Practical',
+        hoursTaught: 2.5,
+        plannedHours: 2.5,
+        isDelayed: false,
+        status: 'On_Time',
+        samplesTestedCount: 12,
+        farmersReachedCount: 15,
+        campaignsCount: 1,
+        stockUsed: 'Standard reagent kit',
+        photos: ['/assets/images/module-soil-testing.png'],
+        isLocked: false,
+        studentAttendance: {},
+        submittedAt: new Date().toISOString()
+      });
+    }
+  };
+
+  const handleAddLiveSample = () => {
+    if (!school) return;
+    const nextIdx = samples.length + 1;
+    const firstStudent = students[0];
+    storageService.saveSoilSample({
+      id: `SMP-${school.id}-${Date.now().toString().slice(-4)}`,
+      sampleCode: `SLZ-${school.code || 'SCH'}-${nextIdx.toString().padStart(3, '0')}`,
+      schoolId: school.id,
+      studentId: firstStudent?.id || 'STU-01',
+      studentName: firstStudent?.name || 'Student Lead',
+      groupNumber: 1,
+      date: new Date().toISOString().split('T')[0],
+      village: `${school.city} Cluster`,
+      farmerName: `Farmer Vikram Patil #${nextIdx}`,
+      farmerPhone: '+91 98220 54321',
+      cropType: 'Sugarcane & Soybean',
+      parameters: {
+        pH: 7.1,
+        nitrogen: 245,
+        phosphorus: 22,
+        potassium: 275,
+        organicCarbon: 0.65,
+        ec: 0.42,
+        moisture: 18.5
+      },
+      healthScore: 88,
+      healthCategory: 'Good',
+      reportStatus: 'Delivered',
+      soiLenzDeviceId: 'SLZ-PRO-2026'
+    });
+  };
 
   // Compute school metrics
   const completedLogs = logs.filter(l => l.status !== 'Missing' && l.dayNumber <= school.currentDay);
@@ -52,8 +132,8 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
   return (
     <div className="space-y-6">
       
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/60">
+      {/* Header Bar with Real-Time Campus Selector */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200/60">
         <div>
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
@@ -65,6 +145,10 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
               {isTodaySubmitted ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
               Today's Session: {isTodaySubmitted ? 'Delivered & Logged' : 'Pending Submission'}
             </span>
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Live Sync Active
+            </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             {school.name}
@@ -74,13 +158,56 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Real-time Campus Selector */}
+          <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 hidden sm:inline">Campus:</span>
+            <select
+              value={school.id}
+              onChange={(e) => setActiveSchoolId(e.target.value)}
+              className="text-xs font-bold bg-white text-slate-800 border border-slate-300 rounded-lg px-2 py-1 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            >
+              {schools.map(s => (
+                <option key={s.id} value={s.id}>
+                  {s.code}: {s.name} ({s.city})
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             onClick={() => onNavigateTab('logs')}
             className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
           >
             Daily Log Timeline
             <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Real-Time Live Testing Toolbar */}
+      <div className="bg-linear-to-r from-emerald-50/80 via-purple-50/60 to-sky-50/80 p-3 sm:p-3.5 rounded-2xl border border-emerald-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+          <span className="font-extrabold text-slate-800">Local Real-Time Test Controls:</span>
+          <span className="text-slate-600 hidden md:inline">Test live reactions without touching production:</span>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={handleToggleTodayLog}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all shadow-2xs cursor-pointer flex items-center gap-1.5 ${
+              isTodaySubmitted
+                ? 'bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300'
+                : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+            }`}
+          >
+            {isTodaySubmitted ? 'Simulate Unsubmitted Session' : 'Simulate Faculty Log Submission'}
+          </button>
+          <button
+            onClick={handleAddLiveSample}
+            className="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+          >
+            + Add Live Soil Sample ({totalSamples})
           </button>
         </div>
       </div>

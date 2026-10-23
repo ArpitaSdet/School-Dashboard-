@@ -11,19 +11,32 @@ import {
   Camera
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { storageService } from '../../services/storageService';
+import { storageService, useSchools, useSchool, useDailyLogs, useStudents } from '../../services/storageService';
 import { Student, DailyLog } from '../../types';
 
 export const FacultyToday: React.FC = () => {
   const navigate = useNavigate();
-  const { activeSchoolId } = useAuth();
-  const school = storageService.getSchool(activeSchoolId) || storageService.getSchools()[0];
+  const { activeSchoolId, setActiveSchoolId } = useAuth();
+  const schools = useSchools();
+  const school = useSchool(activeSchoolId) || schools.find(s => s.id === activeSchoolId) || schools[0] || storageService.getSchools()[0];
 
   const currentCohortDay = school?.currentDay || 20;
   
-  // State for data
-  const [students, setStudents] = useState<Student[]>([]);
-  const [dailyLogs, setDailyLogs] = useState<DailyLog[]>([]);
+  // Real-time hooks: Automatically updates live when attendance or logs are saved
+  const liveStudents = useStudents(school?.id);
+  const liveDailyLogs = useDailyLogs(school?.id);
+
+  // State for data with reactive fallback
+  const [students, setStudents] = useState<Student[]>(liveStudents);
+  const [dailyLogs, setDailyLogs] = useState<DailyLog[]>(liveDailyLogs);
+
+  useEffect(() => {
+    setStudents(liveStudents);
+  }, [liveStudents]);
+
+  useEffect(() => {
+    setDailyLogs(liveDailyLogs);
+  }, [liveDailyLogs]);
   const [saveToast, setSaveToast] = useState<string | null>(null);
 
   // Modal State: null if closed, or the day number (1-28) if open
@@ -185,6 +198,25 @@ export const FacultyToday: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto flex flex-col gap-3.5 select-none overflow-hidden">
+      {/* Real-time Campus Selector */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="font-extrabold text-slate-800">Faculty Assigned Campus:</span>
+          <span className="text-slate-600 font-semibold">{school?.name} ({school?.code})</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-slate-500 font-bold">Switch School Lab:</span>
+          <select
+            value={school?.id}
+            onChange={(e) => setActiveSchoolId(e.target.value)}
+            className="font-bold bg-slate-50 text-slate-800 border border-slate-300 rounded-lg px-2.5 py-1 cursor-pointer"
+          >
+            {schools.map(s => (
+              <option key={s.id} value={s.id}>{s.code}: {s.name} ({s.city})</option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       {/* Save Toast */}
       {saveToast && (

@@ -11,12 +11,13 @@ import {
   Check 
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { storageService, useDailyLogs } from '../../services/storageService';
+import { storageService, useDailyLogs, useSchool, useSchools } from '../../services/storageService';
 import { DailyLog } from '../../types';
 
 export const PrincipalDailyLog: React.FC = () => {
-  const { activeSchoolId, currentUser } = useAuth();
-  const school = storageService.getSchool(activeSchoolId) || storageService.getSchools()[0];
+  const { activeSchoolId, setActiveSchoolId, currentUser } = useAuth();
+  const schools = useSchools();
+  const school = useSchool(activeSchoolId) || schools.find(s => s.id === activeSchoolId) || schools[0] || storageService.getSchools()[0];
 
   // REAL-TIME hook: Automatically updates when Faculty submits in real time!
   const allSchoolLogs = useDailyLogs(school?.id);
@@ -75,6 +76,25 @@ export const PrincipalDailyLog: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
+      {/* Real-time Campus Selector */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="font-extrabold text-slate-800">Active School Campus:</span>
+          <span className="text-slate-600 font-semibold">{school?.name} ({school?.code})</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-slate-500 font-bold">Switch Campus:</span>
+          <select
+            value={school?.id}
+            onChange={(e) => setActiveSchoolId(e.target.value)}
+            className="font-bold bg-slate-50 text-slate-800 border border-slate-300 rounded-lg px-2.5 py-1 cursor-pointer"
+          >
+            {schools.map(s => (
+              <option key={s.id} value={s.id}>{s.code}: {s.name} ({s.city})</option>
+            ))}
+          </select>
+        </div>
+      </div>
       
       {/* Toast Alert */}
       {savedNotice && (
