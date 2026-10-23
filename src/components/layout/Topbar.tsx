@@ -7,7 +7,8 @@ import {
   Sparkles,
   Calendar,
   AlertTriangle,
-  CheckCircle2
+  CheckCircle2,
+  LogOut
 } from 'lucide-react';
 import { Role } from '../../types';
 import { useAuth } from '../../context/AuthContext';
@@ -29,6 +30,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav, pageTitle }) =>
     switchRole, 
     language, 
     toggleLanguage,
+    logout,
     refreshData 
   } = useAuth();
   const navigate = useNavigate();
@@ -156,6 +158,19 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav, pageTitle }) =>
           >
             <Globe className="w-3.5 h-3.5 text-slate-500" />
             <span>{language === 'en' ? 'EN' : 'HI'}</span>
+          </button>
+
+          {/* Logout Button */}
+          <button
+            onClick={() => {
+              logout();
+              navigate('/login');
+            }}
+            title="Sign out & return to Portal Login"
+            className="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+          >
+            <LogOut className="w-3.5 h-3.5 text-rose-600" />
+            <span className="hidden sm:inline">Logout</span>
           </button>
 
           {/* Theme Color Customizer Pill */}

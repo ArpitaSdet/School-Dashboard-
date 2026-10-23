@@ -22,6 +22,20 @@ export class StorageCore {
   private listeners: Set<() => void> = new Set();
   private isInitialized = false;
 
+  constructor() {
+    if (typeof window !== 'undefined') {
+      window.addEventListener('storage', () => {
+        this.clearCache();
+        this.notify();
+      });
+      window.addEventListener('ark_storage_sync', () => {
+        this.listeners.forEach(fn => {
+          try { fn(); } catch (err) { console.error('Error in storage listener', err); }
+        });
+      });
+    }
+  }
+
   public subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => {
@@ -30,6 +44,13 @@ export class StorageCore {
   }
 
   public notify(): void {
+    if (typeof window !== 'undefined') {
+      try {
+        window.dispatchEvent(new CustomEvent('ark_storage_sync'));
+      } catch {
+        // ignore in non-browser
+      }
+    }
     this.listeners.forEach(fn => {
       try {
         fn();
@@ -136,7 +157,7 @@ export const storageCore = new StorageCore();
 
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (e) => {
-    if (!e.key || Object.values(STORAGE_KEYS).includes(e.key as any)) {
+    if (!e.key || Object.values(STORAGE_KEYS).includes(e.key as typeof STORAGE_KEYS[keyof typeof STORAGE_KEYS])) {
       storageCore.clearCache();
       storageCore.notify();
     }

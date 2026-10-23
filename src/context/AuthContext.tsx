@@ -4,6 +4,7 @@ import { storageService } from '../services/storageService';
 import { getInitialsAvatar } from '../utils/avatarUtils';
 
 interface AuthContextType {
+  isAuthenticated: boolean;
   currentRole: Role;
   currentUser: UserProfile;
   activeSchoolId: string;
@@ -11,6 +12,8 @@ interface AuthContextType {
   activeStudentId: string;
   language: 'en' | 'hi';
   toggleLanguage: () => void;
+  login: (role: Role, options?: { schoolId?: string; partnerId?: string; studentId?: string; email?: string; name?: string }) => void;
+  logout: () => void;
   switchRole: (role: Role, schoolId?: string, studentId?: string, partnerId?: string) => void;
   setActiveSchoolId: (id: string) => void;
   schools: School[];
@@ -80,10 +83,73 @@ const getInitialRole = (): Role => {
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentRole, setCurrentRole] = useState<Role>(getInitialRole);
-  const [activeSchoolId, setActiveSchoolId] = useState<string>('SCH-01');
-  const [activePartnerId, setActivePartnerId] = useState<string>('PARTNER-01');
-  const [activeStudentId, setActiveStudentId] = useState<string>('SCH-01-STU-01');
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const session = localStorage.getItem('ark_auth_session');
+      if (session) {
+        try {
+          const parsed = JSON.parse(session);
+          return Boolean(parsed.isAuthenticated);
+        } catch {
+          return true;
+        }
+      }
+    }
+    return true; // Keep backward-compatible for initial load, can logout anytime
+  });
+
+  const [currentRole, setCurrentRole] = useState<Role>(() => {
+    if (typeof window !== 'undefined') {
+      const session = localStorage.getItem('ark_auth_session');
+      if (session) {
+        try {
+          const parsed = JSON.parse(session);
+          if (parsed.role) return parsed.role;
+        } catch {}
+      }
+    }
+    return getInitialRole();
+  });
+
+  const [activeSchoolId, setActiveSchoolId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const session = localStorage.getItem('ark_auth_session');
+      if (session) {
+        try {
+          const parsed = JSON.parse(session);
+          if (parsed.schoolId) return parsed.schoolId;
+        } catch {}
+      }
+    }
+    return 'SCH-01';
+  });
+
+  const [activePartnerId, setActivePartnerId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const session = localStorage.getItem('ark_auth_session');
+      if (session) {
+        try {
+          const parsed = JSON.parse(session);
+          if (parsed.partnerId) return parsed.partnerId;
+        } catch {}
+      }
+    }
+    return 'PARTNER-01';
+  });
+
+  const [activeStudentId, setActiveStudentId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const session = localStorage.getItem('ark_auth_session');
+      if (session) {
+        try {
+          const parsed = JSON.parse(session);
+          if (parsed.studentId) return parsed.studentId;
+        } catch {}
+      }
+    }
+    return 'SCH-01-STU-01';
+  });
+
   const [language, setLanguage] = useState<'en' | 'hi'>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('ark_sil_language');
@@ -91,6 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     return 'en';
   });
+
   const [schools, setSchools] = useState<School[]>([]);
 
   const refreshData = () => {
@@ -102,11 +169,58 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     refreshData();
   }, []);
 
-  const switchRole = (role: Role, schoolId?: string, studentId?: string, partnerId?: string) => {
+  const login = (
+    role: Role, 
+    options?: { schoolId?: string; partnerId?: string; studentId?: string; email?: string; name?: string }
+  ) => {
+    setIsAuthenticated(true);
     setCurrentRole(role);
+    const newSchoolId = options?.schoolId || activeSchoolId;
+    const newPartnerId = options?.partnerId || activePartnerId;
+    const newStudentId = options?.studentId || activeStudentId;
+
+    if (options?.schoolId) setActiveSchoolId(options.schoolId);
+    if (options?.partnerId) setActivePartnerId(options.partnerId);
+    if (options?.studentId) setActiveStudentId(options.studentId);
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('ark_auth_session', JSON.stringify({
+        isAuthenticated: true,
+        role,
+        schoolId: newSchoolId,
+        partnerId: newPartnerId,
+        studentId: newStudentId
+      }));
+    }
+  };
+
+  const logout = () => {
+    setIsAuthenticated(false);
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('ark_auth_session');
+    }
+  };
+
+  const switchRole = (role: Role, schoolId?: string, studentId?: string, partnerId?: string) => {
+    setIsAuthenticated(true);
+    setCurrentRole(role);
+    const newSchoolId = schoolId || activeSchoolId;
+    const newPartnerId = partnerId || activePartnerId;
+    const newStudentId = studentId || activeStudentId;
+
     if (schoolId) setActiveSchoolId(schoolId);
     if (studentId) setActiveStudentId(studentId);
     if (partnerId) setActivePartnerId(partnerId);
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('ark_auth_session', JSON.stringify({
+        isAuthenticated: true,
+        role,
+        schoolId: newSchoolId,
+        partnerId: newPartnerId,
+        studentId: newStudentId
+      }));
+    }
   };
 
   const toggleLanguage = () => {
@@ -129,6 +243,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   return (
     <AuthContext.Provider
       value={{
+        isAuthenticated,
         currentRole,
         currentUser,
         activeSchoolId,
@@ -136,6 +251,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         activeStudentId,
         language,
         toggleLanguage,
+        login,
+        logout,
         switchRole,
         setActiveSchoolId,
         schools,

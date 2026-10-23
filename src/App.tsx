@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState } from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Sidebar } from './components/layout/Sidebar';
@@ -41,10 +41,12 @@ const StudentJourney = lazy(() => import('./pages/student/StudentJourney').then(
 // Common Components (Lazy loaded)
 const CalendarHeatmap = lazy(() => import('./components/heatmap/CalendarHeatmap').then(m => ({ default: m.CalendarHeatmap })));
 const NotFoundPage = lazy(() => import('./pages/common/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
+const LoginPage = lazy(() => import('./pages/common/LoginPage').then(m => ({ default: m.LoginPage })));
 
 const MainLayout: React.FC = () => {
-  const { currentRole, schools } = useAuth();
+  const { isAuthenticated, currentRole, schools } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   // Global drawer states for heat map day inspection & timeline
@@ -54,6 +56,14 @@ const MainLayout: React.FC = () => {
   const handleOpenDayHistory = (schoolId: string, day: number) => {
     setSelectedHeatmapCell({ schoolId, day });
   };
+
+  if (location.pathname === '/login') {
+    return (
+      <Suspense fallback={<PageLoadingFallback />}>
+        <LoginPage />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row antialiased selection:bg-emerald-500 selection:text-white">
@@ -74,7 +84,8 @@ const MainLayout: React.FC = () => {
           <Suspense fallback={<PageLoadingFallback />}>
             <Routes>
               {/* Root redirect to active role default route */}
-              <Route path="/" element={<Navigate to={ROLE_DEFAULT_ROUTES[currentRole]} replace />} />
+              <Route path="/" element={isAuthenticated ? <Navigate to={ROLE_DEFAULT_ROUTES[currentRole]} replace /> : <Navigate to="/login" replace />} />
+              <Route path="/login" element={<LoginPage />} />
 
               {/* Arkashine Super Admin Routes */}
               <Route path="/arkashine" element={<Navigate to="/arkashine/overview" replace />} />
