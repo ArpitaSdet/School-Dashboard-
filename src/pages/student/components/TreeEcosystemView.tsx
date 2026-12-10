@@ -31,7 +31,7 @@ export const TreeEcosystemView: React.FC<TreeEcosystemViewProps> = ({
 
             <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs mb-4 aspect-4/3">
               <img
-                src="/assets/images/tree-soil-ecosystem.webp"
+                src="assets/images/tree-soil-ecosystem.webp"
                 alt="Canopy Tree and underground root network"
                 width={400}
                 height={300}
@@ -75,7 +75,7 @@ export const TreeEcosystemView: React.FC<TreeEcosystemViewProps> = ({
 
             <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs mb-4 aspect-4/3">
               <img
-                src="/assets/images/soil-layers-kids.webp"
+                src="assets/images/soil-layers-kids.webp"
                 alt="Child-friendly soil layers cross section"
                 width={400}
                 height={300}
@@ -106,7 +106,7 @@ export const TreeEcosystemView: React.FC<TreeEcosystemViewProps> = ({
       <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="w-full md:w-64 h-48 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs shrink-0">
           <img
-            src="/assets/images/student-lab-discovery.webp"
+            src="assets/images/student-lab-discovery.webp"
             alt="Students exploring soil discovery"
             width={256}
             height={192}

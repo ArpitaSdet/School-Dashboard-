@@ -248,11 +248,11 @@ export const StudentJourney: React.FC<StudentJourneyProps> = ({ initialTab, curr
               <div className="w-full sm:w-80 lg:w-96 shrink-0 group">
                 <div className="relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-slate-950 aspect-[4/3]">
                   <img
-                    src="/assets/images/students-testing-soilenz-farm.png"
+                    src="assets/images/students-testing-soilenz-farm.png"
                     alt="Students on the farm testing soil with the SoiLENZ machine"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/soilenz-real-device.png';
+                      (e.target as HTMLImageElement).src = 'assets/images/soilenz-real-device.png';
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -330,7 +330,7 @@ export const StudentJourney: React.FC<StudentJourneyProps> = ({ initialTab, curr
                         alt={st.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/assets/images/module-soil-testing.png';
+                          (e.target as HTMLImageElement).src = 'assets/images/module-soil-testing.png';
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -408,7 +408,7 @@ export const StudentJourney: React.FC<StudentJourneyProps> = ({ initialTab, curr
             </div>
             <div className="w-full md:w-56 h-32 rounded-2xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-2xs">
               <img
-                src="/assets/images/seedling-sprout-journey.png"
+                src="assets/images/seedling-sprout-journey.png"
                 alt="Seedling sprout journey"
                 className="w-full h-full object-cover"
               />
@@ -470,7 +470,7 @@ export const StudentJourney: React.FC<StudentJourneyProps> = ({ initialTab, curr
                         alt={mod.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/assets/images/module-agri-science.png';
+                          (e.target as HTMLImageElement).src = 'assets/images/module-agri-science.png';
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

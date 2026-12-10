@@ -104,7 +104,7 @@ export class DailyLogStorage {
         farmersReachedCount: 15,
         campaignsCount: 1,
         stockUsed: 'Standard daily test reagents',
-        photos: ['/assets/images/module-soil-testing.png'],
+        photos: ['assets/images/module-soil-testing.png'],
         isLocked: false,
         submittedAt: new Date().toISOString()
       };

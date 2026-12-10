@@ -93,7 +93,7 @@ export const AddSchoolModal: React.FC<AddSchoolModalProps> = ({
       currentDay: status === 'Running' ? 1 : 0,
       totalStudentsSelected: 18,
       coordinates: { lat: 18.5204 + (Math.random() - 0.5), lng: 73.8567 + (Math.random() - 0.5) },
-      bannerImage: '/assets/images/hero-banner.webp',
+      bannerImage: 'assets/images/hero-banner.webp',
       createdAt: new Date().toISOString().split('T')[0],
       eligibility: {
         score: status === 'Running' ? 95 : 82,

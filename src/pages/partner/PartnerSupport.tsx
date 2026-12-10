@@ -84,7 +84,7 @@ export const PartnerSupport: React.FC = () => {
 
         <div className="w-full md:w-72 h-44 md:h-auto bg-slate-900 overflow-hidden shrink-0 border-t md:border-t-0 md:border-l border-slate-100 relative group">
           <img
-            src="/assets/images/farmer-outreach.webp"
+            src="assets/images/farmer-outreach.webp"
             alt="Farmer outreach and community clinic"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
           />
@@ -118,7 +118,7 @@ export const PartnerSupport: React.FC = () => {
               >
                 <div className="w-full sm:w-36 h-28 rounded-2xl overflow-hidden bg-slate-900 shrink-0 relative">
                   <img
-                    src={idx % 2 === 0 ? "/assets/images/farmer-outreach.webp" : "/assets/images/tree-soil-ecosystem.webp"}
+                    src={idx % 2 === 0 ? "assets/images/farmer-outreach.webp" : "assets/images/tree-soil-ecosystem.webp"}
                     alt={cmp.title}
                     width={144}
                     height={112}

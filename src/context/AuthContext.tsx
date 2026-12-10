@@ -71,8 +71,9 @@ const DEFAULT_USERS: Record<Role, UserProfile> = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const getInitialRole = (): Role => {
-  if (typeof window !== 'undefined' && window.location?.pathname) {
-    const path = window.location.pathname;
+  if (typeof window !== 'undefined') {
+    const hashPath = window.location?.hash ? window.location.hash.replace(/^#/, '') : '';
+    const path = hashPath || window.location?.pathname || '';
     if (path.startsWith('/partner')) return 'partner';
     if (path.startsWith('/principal')) return 'principal';
     if (path.startsWith('/faculty')) return 'faculty';

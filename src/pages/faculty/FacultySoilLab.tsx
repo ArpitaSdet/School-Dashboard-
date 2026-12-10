@@ -56,7 +56,7 @@ export const FacultySoilLab: React.FC = () => {
   const [campTestsCount, setCampTestsCount] = useState<number>(12);
   const [campSelectedTeams, setCampSelectedTeams] = useState<number[]>([1, 2, 3]);
   const [campTopics, setCampTopics] = useState('Soil pH testing, N-P-K diagnosis, vermicompost & organic carbon');
-  const [campPhotoUrl, setCampPhotoUrl] = useState<string>('/assets/images/students-testing-soilenz-farm.png');
+  const [campPhotoUrl, setCampPhotoUrl] = useState<string>('assets/images/students-testing-soilenz-farm.png');
 
   // Modal 2: Individual Soil Sample Modal
   const [showSampleModal, setShowSampleModal] = useState(false);
@@ -67,10 +67,10 @@ export const FacultySoilLab: React.FC = () => {
 
   // Photo presets for fast 1-click selection in rural lab
   const PHOTO_PRESETS = [
-    { label: 'Field Testing (Farm)', url: '/assets/images/students-testing-soilenz-farm.png' },
-    { label: 'Farmer Outreach (Village)', url: '/assets/images/farmer-outreach.webp' },
-    { label: 'Sampling in Field', url: '/assets/images/poster-how-to-collect.png' },
-    { label: 'SoiLENZ Digital Readout', url: '/assets/images/soilenz-real-device.png' }
+    { label: 'Field Testing (Farm)', url: 'assets/images/students-testing-soilenz-farm.png' },
+    { label: 'Farmer Outreach (Village)', url: 'assets/images/farmer-outreach.webp' },
+    { label: 'Sampling in Field', url: 'assets/images/poster-how-to-collect.png' },
+    { label: 'SoiLENZ Digital Readout', url: 'assets/images/soilenz-real-device.png' }
   ];
 
   // Calculate overall metrics
@@ -416,11 +416,11 @@ export const FacultySoilLab: React.FC = () => {
                 {/* Photo Header */}
                 <div className="relative h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <img
-                    src={camp.photos && camp.photos[0] ? camp.photos[0] : '/assets/images/students-testing-soilenz-farm.png'}
+                    src={camp.photos && camp.photos[0] ? camp.photos[0] : 'assets/images/students-testing-soilenz-farm.png'}
                     alt={camp.village}
                     className="w-full h-full object-cover"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/students-testing-soilenz-farm.png';
+                      (e.target as HTMLImageElement).src = 'assets/images/students-testing-soilenz-farm.png';
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20" />
@@ -712,7 +712,7 @@ export const FacultySoilLab: React.FC = () => {
                     alt="Proof preview"
                     className="w-full h-full object-cover"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/students-testing-soilenz-farm.png';
+                      (e.target as HTMLImageElement).src = 'assets/images/students-testing-soilenz-farm.png';
                     }}
                   />
                   <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded-lg bg-black/70 text-white text-[10px] font-bold">

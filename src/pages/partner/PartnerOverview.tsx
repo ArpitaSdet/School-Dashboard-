@@ -131,7 +131,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
 
         <div className="w-full md:w-80 h-48 md:h-auto bg-slate-100 overflow-hidden shrink-0 border-t md:border-t-0 md:border-l border-slate-100 relative group">
           <img
-            src="/assets/images/hero-banner.webp"
+            src="assets/images/hero-banner.webp"
             alt="School lab testing soil with SoiLENZ"
             width={320}
             height={200}
@@ -156,7 +156,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-purple-950">
             <img 
-              src="/assets/images/tree-soil-ecosystem.webp" 
+              src="assets/images/tree-soil-ecosystem.webp" 
               alt="Assigned Schools" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -198,7 +198,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-emerald-950">
             <img 
-              src="/assets/images/student-lab-discovery.webp" 
+              src="assets/images/student-lab-discovery.webp" 
               alt="Enrolled Students" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -240,7 +240,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-sky-950">
             <img 
-              src="/assets/images/certificate-celebration.webp" 
+              src="assets/images/certificate-celebration.webp" 
               alt="School Cohort Fulfillment" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -280,7 +280,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-amber-950">
             <img 
-              src="/assets/images/farmer-outreach.webp" 
+              src="assets/images/farmer-outreach.webp" 
               alt="Farmer Field Reach" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -453,7 +453,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/20 overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
             <div className="relative h-32 overflow-hidden bg-slate-900">
               <img
-                src="/assets/images/module-agri-science.webp"
+                src="assets/images/module-agri-science.webp"
                 alt="School MOU & Lab Clearance"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -486,7 +486,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/20 overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
             <div className="relative h-32 overflow-hidden bg-slate-900">
               <img
-                src="/assets/images/module-sample-collection.webp"
+                src="assets/images/module-sample-collection.webp"
                 alt="Student Merit Selection"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -519,7 +519,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/20 overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
             <div className="relative h-32 overflow-hidden bg-slate-900">
               <img
-                src="/assets/images/module-soil-testing.webp"
+                src="assets/images/module-soil-testing.webp"
                 alt="SoiLENZ Hardware Deployment"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -552,7 +552,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
           <div className="rounded-2xl border border-amber-300 bg-amber-50/20 ring-2 ring-amber-100 overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
             <div className="relative h-32 overflow-hidden bg-slate-900">
               <img
-                src="/assets/images/module-health-reports.webp"
+                src="assets/images/module-health-reports.webp"
                 alt="Village Farmer Advisory"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
@@ -604,7 +604,7 @@ export const PartnerOverview: React.FC<PartnerOverviewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {mySchools.map(sch => {
             const isRunning = sch.status === 'Running';
-            const bannerSrc = sch.bannerImage?.replace('.png', '.webp') || '/assets/images/hero-banner.webp';
+            const bannerSrc = sch.bannerImage?.replace('.png', '.webp') || 'assets/images/hero-banner.webp';
             const schStudents = storageService.getStudents(sch.id);
 
             return (

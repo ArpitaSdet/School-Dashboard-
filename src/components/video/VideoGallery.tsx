@@ -37,7 +37,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'Soil is Alive!',
     durationSeconds: 35,
     durationLabel: '35s',
-    poster: '/assets/images/poster-soil-alive.png',
+    poster: 'assets/images/poster-soil-alive.png',
     category: 'Soil Microbiology',
     badge: 'Video 1',
     summary: 'Living ecosystem of earthworms, beneficial bacteria, and mycorrhizae.',
@@ -66,7 +66,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'Why Do We Test Soil?',
     durationSeconds: 30,
     durationLabel: '30s',
-    poster: '/assets/images/poster-why-test-soil.png',
+    poster: 'assets/images/poster-why-test-soil.png',
     category: 'Agronomy & Yield',
     badge: 'Video 2',
     summary: 'Clinical health checkup for land: saving costs and stopping runoff.',
@@ -93,7 +93,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'How to Collect a Sample',
     durationSeconds: 40,
     durationLabel: '40s',
-    poster: '/assets/images/poster-how-to-collect.png',
+    poster: 'assets/images/poster-how-to-collect.png',
     category: 'Field Technique',
     badge: 'Video 3',
     summary: 'Zig-zag field grid, 15cm V-shaped cut, and shade drying.',
@@ -120,7 +120,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'How SoiLENZ Tests Soil',
     durationSeconds: 35,
     durationLabel: '35s',
-    poster: '/assets/images/poster-soilenz-testing.png',
+    poster: 'assets/images/poster-soilenz-testing.png',
     category: 'Optical Telemetry',
     badge: 'Video 4',
     summary: 'Rapid extractant chemistry, optical sensor dip, and cloud sync.',
@@ -147,7 +147,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'Reading Your Soil Report',
     durationSeconds: 35,
     durationLabel: '35s',
-    poster: '/assets/images/poster-reading-report.png',
+    poster: 'assets/images/poster-reading-report.png',
     category: 'Diagnostic Advisory',
     badge: 'Video 5',
     summary: 'pH rainbow scale, N-P-K energy bars, and traffic-light health score.',
@@ -174,7 +174,7 @@ export const VIDEO_EXPLAINERS: VideoExplainer[] = [
     title: 'Be a Soil Partner',
     durationSeconds: 30,
     durationLabel: '30s',
-    poster: '/assets/images/poster-soil-partner.png',
+    poster: 'assets/images/poster-soil-partner.png',
     category: 'Certification & Field',
     badge: 'Video 6',
     summary: 'Students test soil, guide farmers, and receive certified convocation.',
@@ -553,7 +553,7 @@ export const VideoGallery: React.FC = () => {
               <img
                 src={v.poster}
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/images/module-soil-testing.png';
+                  (e.target as HTMLImageElement).src = 'assets/images/module-soil-testing.png';
                 }}
                 alt={v.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"

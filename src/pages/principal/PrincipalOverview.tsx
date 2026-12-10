@@ -69,7 +69,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
         farmersReachedCount: 15,
         campaignsCount: 1,
         stockUsed: 'Standard reagent kit',
-        photos: ['/assets/images/module-soil-testing.png'],
+        photos: ['assets/images/module-soil-testing.png'],
         isLocked: false,
         studentAttendance: {},
         submittedAt: new Date().toISOString()
@@ -251,7 +251,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
 
         <div className="w-full md:w-80 h-48 md:h-auto bg-slate-100 overflow-hidden shrink-0 border-t md:border-t-0 md:border-l border-slate-100 relative group">
           <img
-            src="/assets/images/hero-banner.webp"
+            src="assets/images/hero-banner.webp"
             alt="School lab testing soil"
             width={320}
             height={200}
@@ -276,7 +276,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-purple-900">
             <img 
-              src="/assets/images/tree-soil-ecosystem.webp" 
+              src="assets/images/tree-soil-ecosystem.webp" 
               alt="Hours Delivered Illustration" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -316,7 +316,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-emerald-900">
             <img 
-              src="/assets/images/student-lab-discovery.webp" 
+              src="assets/images/student-lab-discovery.webp" 
               alt="Student Attendance" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -358,7 +358,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-sky-950">
             <img 
-              src="/assets/images/soil-layers-kids.webp" 
+              src="assets/images/soil-layers-kids.webp" 
               alt="Soil Samples Tested" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />
@@ -398,7 +398,7 @@ export const PrincipalOverview: React.FC<PrincipalOverviewProps> = ({
         >
           <div className="relative h-28 overflow-hidden bg-amber-950">
             <img 
-              src="/assets/images/farmer-outreach.webp" 
+              src="assets/images/farmer-outreach.webp" 
               alt="Farmers Reached" 
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
             />

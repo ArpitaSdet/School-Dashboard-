@@ -252,7 +252,7 @@ export const ScientificSoilLab: React.FC<ScientificSoilLabProps> = ({ onNavigate
 
                 <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/20 mb-4 bg-slate-950">
                   <img
-                    src={blindTab === 'tested' ? '/assets/images/poster-soil-partner.png' : '/assets/images/poster-why-test-soil.png'}
+                    src={blindTab === 'tested' ? 'assets/images/poster-soil-partner.png' : 'assets/images/poster-why-test-soil.png'}
                     alt="Scientific soil comparison"
                     className="w-full h-full object-cover"
                   />

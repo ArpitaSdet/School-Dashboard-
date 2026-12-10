@@ -106,7 +106,7 @@ export const PrincipalStudents: React.FC = () => {
 
         <div className="w-full md:w-64 h-40 md:h-auto bg-slate-100 overflow-hidden shrink-0 border-t md:border-t-0 md:border-l border-slate-100 relative group">
           <img
-            src="/assets/images/student-lab-discovery.webp"
+            src="assets/images/student-lab-discovery.webp"
             alt="Student lab discovery"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />

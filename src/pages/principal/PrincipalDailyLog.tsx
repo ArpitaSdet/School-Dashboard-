@@ -243,7 +243,7 @@ export const PrincipalDailyLog: React.FC = () => {
                       alt={`Day ${activeLog.dayNumber} photo ${idx + 1}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/assets/images/students-testing-soilenz-farm.png';
+                        (e.target as HTMLImageElement).src = 'assets/images/students-testing-soilenz-farm.png';
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />

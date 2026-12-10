@@ -91,7 +91,7 @@ export const PartnerSchools: React.FC = () => {
 
         <div className="w-full md:w-72 h-44 md:h-auto bg-slate-900 overflow-hidden shrink-0 border-t md:border-t-0 md:border-l border-slate-100 relative group">
           <img
-            src="/assets/images/module-soil-testing.webp"
+            src="assets/images/module-soil-testing.webp"
             alt="SoiLENZ device and lab testing"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
           />
@@ -161,7 +161,7 @@ export const PartnerSchools: React.FC = () => {
       {/* Cards - Pictorial School Labs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {schools.map(sch => {
-          const bannerSrc = sch.bannerImage?.replace('.png', '.webp') || '/assets/images/hero-banner.webp';
+          const bannerSrc = sch.bannerImage?.replace('.png', '.webp') || 'assets/images/hero-banner.webp';
           const schStudents = storageService.getStudents(sch.id);
 
           return (

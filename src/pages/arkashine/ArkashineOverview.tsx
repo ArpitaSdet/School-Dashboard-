@@ -70,7 +70,7 @@ export const ArkashineOverview: React.FC<ArkashineOverviewProps> = ({
         <div className="flex items-center gap-4">
           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-slate-200 shadow-2xs shrink-0 bg-white">
             <img
-              src="/assets/images/tree-soil-ecosystem.png"
+              src="assets/images/tree-soil-ecosystem.png"
               alt="Healthy soil feeding vibrant trees"
               width={96}
               height={96}

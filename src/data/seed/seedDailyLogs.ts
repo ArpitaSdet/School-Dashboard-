@@ -138,8 +138,8 @@ export function generateDailyLogsForSchool(school: School, totalDays: number = 2
       stockUsed: status === 'Missing' ? 'None' : `${Math.floor(samplesTested * 1.5)} filter papers, 120ml standard extractant, 20 nitrile gloves`,
       incidentNotes: status === 'Missing' ? 'Session postponed to weekend compensatory slot.' : 'Session executed safely without equipment malfunction.',
       photos: status !== 'Missing' ? [
-        '/assets/images/module-soil-testing.webp',
-        '/assets/images/module-sample-collection.webp'
+        'assets/images/module-soil-testing.webp',
+        'assets/images/module-sample-collection.webp'
       ] : [],
       principalRemarks: d % 5 === 0 ? 'Verified during routine lab round. Good student discipline and note-keeping.' : undefined,
       partnerRemarks: d === 14 ? 'Followed up with faculty regarding mid-program attendance dip. Compensatory classes scheduled.' : undefined,

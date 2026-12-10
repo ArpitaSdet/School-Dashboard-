@@ -20,7 +20,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 20,
     totalStudentsSelected: 18,
     coordinates: { lat: 18.1517, lng: 74.5770 },
-    bannerImage: '/assets/images/hero-banner.webp',
+    bannerImage: 'assets/images/hero-banner.webp',
     createdAt: '2026-05-10',
     eligibility: {
       score: 96,
@@ -50,7 +50,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 21,
     totalStudentsSelected: 19,
     coordinates: { lat: 22.5645, lng: 72.9289 },
-    bannerImage: '/assets/images/module-soil-testing.webp',
+    bannerImage: 'assets/images/module-soil-testing.webp',
     createdAt: '2026-05-12',
     eligibility: {
       score: 91,
@@ -80,7 +80,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 19,
     totalStudentsSelected: 18,
     coordinates: { lat: 22.7519, lng: 77.7289 },
-    bannerImage: '/assets/images/module-sample-collection.webp',
+    bannerImage: 'assets/images/module-sample-collection.webp',
     createdAt: '2026-05-14',
     eligibility: {
       score: 100,
@@ -110,7 +110,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 0,
     totalStudentsSelected: 18,
     coordinates: { lat: 29.6857, lng: 76.9905 },
-    bannerImage: '/assets/images/module-agri-science.webp',
+    bannerImage: 'assets/images/module-agri-science.webp',
     createdAt: '2026-05-20',
     eligibility: {
       score: 83,
@@ -143,7 +143,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 0,
     totalStudentsSelected: 0,
     coordinates: { lat: 17.6190, lng: 78.0817 },
-    bannerImage: '/assets/images/module-soil-testing.webp',
+    bannerImage: 'assets/images/module-soil-testing.webp',
     createdAt: '2026-05-28',
     eligibility: {
       score: 72,
@@ -176,7 +176,7 @@ export const SEED_SCHOOLS: School[] = [
     currentDay: 0,
     totalStudentsSelected: 0,
     coordinates: { lat: 26.6022, lng: 75.9528 },
-    bannerImage: '/assets/images/seedling-sprout-journey.webp',
+    bannerImage: 'assets/images/seedling-sprout-journey.webp',
     createdAt: '2026-05-18',
     eligibility: {
       score: 22,

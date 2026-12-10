@@ -5,12 +5,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'assets/**/*'],
+      includeAssets: ['favicon.svg', 'assets/**/*'],
       manifest: {
         name: 'Arkashine School Innovation Lab (SIL)',
         short_name: 'Arkashine SIL',
@@ -21,12 +22,12 @@ export default defineConfig({
         orientation: 'portrait',
         icons: [
           {
-            src: '/assets/images/soillenz-device.png',
+            src: 'assets/images/soilenz-real-device.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: '/assets/images/soillenz-device.png',
+            src: 'assets/images/soilenz-real-device.png',
             sizes: '512x512',
             type: 'image/png'
           }

@@ -13,7 +13,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   description,
   actionLabel,
   onAction,
-  imageSrc = '/assets/images/empty-state.webp'
+  imageSrc = 'assets/images/empty-state.webp'
 }) => {
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4 text-center max-w-md mx-auto">

@@ -36,7 +36,7 @@ export const SoilJourneySteps: React.FC<SoilJourneyStepsProps> = ({ onExploreEco
         </div>
         <div className="w-full md:w-56 h-36 rounded-2xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-2xs">
           <img
-            src="/assets/images/seedling-sprout-journey.webp"
+            src="assets/images/seedling-sprout-journey.webp"
             alt="Seedling sprout journey"
             width={224}
             height={144}

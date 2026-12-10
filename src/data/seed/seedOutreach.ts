@@ -50,7 +50,7 @@ export function generateCampaigns(): Campaign[] {
       attendeesCount: 68,
       topicsCovered: 'Understanding Soil Health Cards, soil sample collection demos, reducing synthetic nitrogen runoff.',
       groupNumber: 1,
-      photos: ['/assets/images/farmer-outreach.webp']
+      photos: ['assets/images/farmer-outreach.webp']
     },
     {
       id: 'CMP-02',
@@ -61,7 +61,7 @@ export function generateCampaigns(): Campaign[] {
       attendeesCount: 84,
       topicsCovered: 'Composting techniques, bio-fertilizer inoculation, vermiculture bedding.',
       groupNumber: 3,
-      photos: ['/assets/images/farmer-outreach.webp']
+      photos: ['assets/images/farmer-outreach.webp']
     },
     {
       id: 'CMP-03',
@@ -72,7 +72,7 @@ export function generateCampaigns(): Campaign[] {
       attendeesCount: 95,
       topicsCovered: 'Fodder crop nutrition, testing cattle paddock soil salinity with SoiLENZ.',
       groupNumber: 2,
-      photos: ['/assets/images/farmer-outreach.webp']
+      photos: ['assets/images/farmer-outreach.webp']
     },
     {
       id: 'CMP-04',
@@ -83,7 +83,7 @@ export function generateCampaigns(): Campaign[] {
       attendeesCount: 72,
       topicsCovered: 'Waterlogging mitigation, soil compaction relief, balanced potash application.',
       groupNumber: 4,
-      photos: ['/assets/images/farmer-outreach.webp']
+      photos: ['assets/images/farmer-outreach.webp']
     }
   ];
 }

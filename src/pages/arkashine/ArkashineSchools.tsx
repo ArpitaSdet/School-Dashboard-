@@ -102,7 +102,7 @@ export const ArkashineSchools: React.FC<ArkashineSchoolsProps> = ({ onOpenDayHis
               {/* Pictorial Card Banner */}
               <div className="h-32 sm:h-36 w-full relative overflow-hidden bg-slate-100 border-b border-slate-100">
                 <img
-                  src={school.bannerImage?.replace('.png', '.webp') || '/assets/images/hero-banner.webp'}
+                  src={school.bannerImage?.replace('.png', '.webp') || 'assets/images/hero-banner.webp'}
                   alt={school.name}
                   width={400}
                   height={144}

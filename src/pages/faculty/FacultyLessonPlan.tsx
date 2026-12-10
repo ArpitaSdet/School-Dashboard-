@@ -56,8 +56,8 @@ export const FacultyLessonPlan: React.FC = () => {
 
   // 4. Photos (Slot 1: Session, Slot 2: Ticket Receipt, Slot 3: Farmer Meet)
   const [photos, setPhotos] = useState<string[]>([
-    '/assets/images/students-testing-soilenz-farm.png',
-    '/assets/images/soilenz-real-device.png'
+    'assets/images/students-testing-soilenz-farm.png',
+    'assets/images/soilenz-real-device.png'
   ]);
 
   const [activePhotoSlot, setActivePhotoSlot] = useState<number | null>(null);
@@ -88,7 +88,7 @@ export const FacultyLessonPlan: React.FC = () => {
       if (existing.photos && existing.photos.length > 0) {
         setPhotos(existing.photos.slice(0, 3));
       } else {
-        setPhotos(selectedDay <= 5 ? ['/assets/images/module-agri-science.webp'] : ['/assets/images/students-testing-soilenz-farm.png']);
+        setPhotos(selectedDay <= 5 ? ['assets/images/module-agri-science.webp'] : ['assets/images/students-testing-soilenz-farm.png']);
       }
       if (existing.incidentNotes) {
         setCustomNote(existing.incidentNotes.replace(/Location:.*\| Note: /g, '').trim());
@@ -102,7 +102,7 @@ export const FacultyLessonPlan: React.FC = () => {
       }
       setTestsCount(selectedDay <= 5 ? 0 : 12);
       setFarmersCount(selectedDay <= 5 ? 0 : 15);
-      setPhotos(selectedDay <= 5 ? ['/assets/images/module-agri-science.webp'] : ['/assets/images/students-testing-soilenz-farm.png']);
+      setPhotos(selectedDay <= 5 ? ['assets/images/module-agri-science.webp'] : ['assets/images/students-testing-soilenz-farm.png']);
       setCustomNote('');
     }
   }, [school?.id, selectedDay]);
@@ -178,7 +178,7 @@ export const FacultyLessonPlan: React.FC = () => {
       farmersReachedCount: Number(farmersCount),
       campaignsCount: farmersCount > 0 ? 1 : 0,
       stockUsed: testsCount > 0 ? 'Standard reagents & sensor vial' : 'Classroom charts',
-      photos: photos.length > 0 ? photos : ['/assets/images/students-testing-soilenz-farm.png'],
+      photos: photos.length > 0 ? photos : ['assets/images/students-testing-soilenz-farm.png'],
       incidentNotes: `Location: ${locationType === 'lab' ? 'School Lab' : villageName} | Note: ${customNote}`,
       principalRemarks: existingLog?.principalRemarks,
       isLocked: false,
@@ -594,7 +594,7 @@ export const FacultyLessonPlan: React.FC = () => {
                     alt="Session photo"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/students-testing-soilenz-farm.png';
+                      (e.target as HTMLImageElement).src = 'assets/images/students-testing-soilenz-farm.png';
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
@@ -631,7 +631,7 @@ export const FacultyLessonPlan: React.FC = () => {
                     alt="Test ticket proof"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/soilenz-real-device.png';
+                      (e.target as HTMLImageElement).src = 'assets/images/soilenz-real-device.png';
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
@@ -668,7 +668,7 @@ export const FacultyLessonPlan: React.FC = () => {
                     alt="Outreach photo"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/images/farmer-outreach.webp';
+                      (e.target as HTMLImageElement).src = 'assets/images/farmer-outreach.webp';
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />

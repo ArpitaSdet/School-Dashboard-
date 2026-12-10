@@ -23,7 +23,7 @@ export const DEFAULT_MODEL_SCHOOL: School = {
   healthStatus: 'healthy',
   currentDay: 20,
   totalStudentsSelected: 20,
-  bannerImage: '/assets/images/hero-banner.png',
+  bannerImage: 'assets/images/hero-banner.png',
   createdAt: '2026-09-01',
   coordinates: { lat: 18.1517, lng: 74.5771 },
   eligibility: {
@@ -570,7 +570,7 @@ export const generateInitialDailyLogs = (schoolId: string = 'SCH-01'): DailyLog[
       farmersReachedCount: 12 + (day % 7),
       campaignsCount: Math.floor(day / 6),
       stockUsed: '10 filter papers, 80ml extractant',
-      photos: ['/assets/images/module-soil-testing.png'],
+      photos: ['assets/images/module-soil-testing.png'],
       isLocked: day < 18, // Older than 48 hours are verified/locked
       submittedAt: new Date(Date.now() - (20 - day) * 86400000).toISOString()
     });

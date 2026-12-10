@@ -172,7 +172,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               {/* Background watermark leaf motif */}
               <div className="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
                 <img
-                  src="/assets/images/certificate-bg.webp"
+                  src="assets/images/certificate-bg.webp"
                   alt="Decorative watermark background pattern"
                   width={800}
                   height={560}
