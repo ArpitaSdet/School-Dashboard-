@@ -39,7 +39,7 @@ describe('Role Home Views Smoke Tests', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getAllByText(/GreenHorizon AgriEd/i)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(/JKYOG/i)[0]).toBeInTheDocument();
   });
 
   it('renders PrincipalOverview without crashing', () => {

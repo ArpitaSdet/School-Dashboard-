@@ -50,7 +50,7 @@ const PORTALS: PortalConfig[] = [
   },
   {
     role: 'partner',
-    name: 'Enabling Partner Portal',
+    name: 'JKYOG Enabling Partner Portal',
     badge: 'Cluster Command',
     tagline: 'Assigned schools setup, merit student selection, SoiLENZ sensor deployment',
     icon: Sprout,
@@ -89,7 +89,7 @@ const PORTALS: PortalConfig[] = [
   {
     role: 'student',
     name: 'Student Portal',
-    badge: 'Young Scientist Sandbox',
+    badge: 'Young Soil Scientist Sandbox',
     tagline: '8-Step Soil Journey, 6 explainer videos, virtual soil lab, Soil Quiz & certificate',
     icon: GraduationCap,
     defaultEmail: 'student@arkashine.org',
