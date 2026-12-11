@@ -2,6 +2,7 @@ export type Role = 'arkashine' | 'partner' | 'principal' | 'faculty' | 'student'
 
 export interface UserProfile {
   id: string;
+  userId?: string;
   name: string;
   email: string;
   role: Role;

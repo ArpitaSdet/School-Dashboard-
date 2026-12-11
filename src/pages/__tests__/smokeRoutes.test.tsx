@@ -9,6 +9,7 @@ import { PartnerOverview } from '../partner/PartnerOverview';
 import { PrincipalOverview } from '../principal/PrincipalOverview';
 import { FacultyToday } from '../faculty/FacultyToday';
 import { StudentJourney } from '../student/StudentJourney';
+import App from '../../App';
 
 describe('Role Home Views Smoke Tests', () => {
   beforeEach(() => {
@@ -79,5 +80,18 @@ describe('Role Home Views Smoke Tests', () => {
     );
 
     expect(screen.getByText(/Hands-on Soil Testing Journey/i)).toBeInTheDocument();
+  });
+
+  it('opens LoginPage first when unauthenticated on root route', async () => {
+    localStorage.clear();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText(/Authentication Gate/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/ARK-001/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/STU-001/i).length).toBeGreaterThan(0);
   });
 });

@@ -141,58 +141,60 @@ export const StudentJourney: React.FC<StudentJourneyProps> = ({ initialTab, curr
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       
-      {/* Navigation Pills (Ordered: Journey -> Videos -> Lab/pH -> Study Modules (6) -> Quiz -> Certificate) */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2 text-xs font-semibold overflow-x-auto">
-        <button
-          onClick={() => setActiveTab('journey')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
-            activeTab === 'journey' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          🌱 8-Step Soil Journey
-        </button>
-        <button
-          onClick={() => setActiveTab('videos')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-            activeTab === 'videos' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          🎬 Learning Videos
-        </button>
-        <button
-          onClick={() => setActiveTab('lab')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-            activeTab === 'lab' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          🔬 Why Soil Testing Matters & pH
-        </button>
-        <button
-          onClick={() => setActiveTab('modules')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-            activeTab === 'modules' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          📚 Study Modules (6)
-        </button>
-        <button
-          onClick={() => setActiveTab('quiz')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-            activeTab === 'quiz' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          🩺 Soil Quiz
-        </button>
-        <button
-          onClick={() => setActiveTab('certificate')}
-          className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-            activeTab === 'certificate' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          <Award className="w-3.5 h-3.5 text-amber-400" />
-          Young Soil Scientist Certificate
-        </button>
-      </div>
+      {/* Standalone Page Header (when accessed via dedicated Student sidebar route) */}
+      {!currentTab && (
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-2 text-xs font-semibold overflow-x-auto">
+          <button
+            onClick={() => setActiveTab('journey')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+              activeTab === 'journey' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            🌱 8-Step Soil Journey
+          </button>
+          <button
+            onClick={() => setActiveTab('videos')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'videos' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            🎬 Learning Videos
+          </button>
+          <button
+            onClick={() => setActiveTab('lab')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'lab' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            🔬 Why Soil Testing Matters & pH
+          </button>
+          <button
+            onClick={() => setActiveTab('modules')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'modules' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            📚 Study Modules (6)
+          </button>
+          <button
+            onClick={() => setActiveTab('quiz')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'quiz' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            🩺 Soil Quiz
+          </button>
+          <button
+            onClick={() => setActiveTab('certificate')}
+            className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'certificate' ? 'btn-theme-primary shadow-xs font-bold' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Award className="w-3.5 h-3.5 text-amber-400" />
+            Young Soil Scientist Certificate
+          </button>
+        </div>
+      )}
 
       {/* Tab 1: 8-Step Soil Journey (Creative Visual First Screen) */}
       {activeTab === 'journey' && (

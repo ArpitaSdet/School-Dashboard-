@@ -15,7 +15,6 @@ import { useAuth } from '../../context/AuthContext';
 import { storageService } from '../../services/storageService';
 import { ThemeColorPicker } from '../common/ThemeColorPicker';
 import { useNavigate } from 'react-router-dom';
-import { ROLE_DEFAULT_ROUTES } from '../routing/RoleRouteGuard';
 import { useT } from '../../i18n/useT';
 import { TeamModal } from '../common/TeamModal';
 
@@ -27,7 +26,7 @@ interface TopbarProps {
 export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav, pageTitle }) => {
   const { 
     currentRole, 
-    switchRole, 
+    currentUser,
     language, 
     toggleLanguage,
     logout,
@@ -61,10 +60,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav, pageTitle }) =>
     { role: 'student', label: t('role.student', 'Student Portal'), org: 'Ananya Sharma', icon: '🌱' }
   ];
 
-  const handleRoleChange = (newRole: Role) => {
-    switchRole(newRole);
-    navigate(ROLE_DEFAULT_ROUTES[newRole] || '/arkashine/overview');
-  };
+  const activeRoleMeta = roleList.find(r => r.role === currentRole) || roleList[0];
 
   const handleResetData = () => {
     storageService.resetAllData();
@@ -75,33 +71,21 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav, pageTitle }) =>
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200/90 shadow-2xs transition-colors">
       
-      {/* Upper Bar: 5 Quick Role Switches + Founding Team Names */}
+      {/* Upper Bar: Active Authenticated User Session + Founding Team */}
       <div className="bg-slate-50/90 px-4 sm:px-6 py-2 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-2.5 text-xs">
         
-        {/* 5 One-Click Logins */}
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">
-            Quick Roles:
+        {/* Authenticated Role & User ID */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#5C26C0] text-white font-bold text-xs shadow-2xs">
+            <span>{activeRoleMeta.icon}</span>
+            <span>{activeRoleMeta.label}</span>
           </span>
-          {roleList.map((r, idx) => {
-            const isActive = currentRole === r.role;
-            return (
-              <button
-                key={r.role}
-                onClick={() => handleRoleChange(r.role)}
-                title={`Switch to ${r.org}`}
-                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs ${
-                  isActive
-                    ? 'bg-[#5C26C0] text-white shadow-xs ring-2 ring-purple-300 scale-102'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
-                }`}
-              >
-                <span>{r.icon}</span>
-                <span className="hidden md:inline font-extrabold">{idx + 1}.</span>
-                <span>{r.label}</span>
-              </button>
-            );
-          })}
+          <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700 font-mono font-bold text-[11px]">
+            ID: {currentUser.userId || currentUser.id}
+          </span>
+          <span className="text-slate-600 font-semibold hidden sm:inline">
+            {currentUser.name}
+          </span>
         </div>
 
         {/* Founding Team Chip */}

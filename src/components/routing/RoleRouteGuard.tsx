@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { Role } from '../../types';
 import { useAuth } from '../../context/AuthContext';
@@ -17,14 +17,8 @@ interface RoleRouteGuardProps {
 }
 
 export const RoleRouteGuard: React.FC<RoleRouteGuardProps> = ({ allowedRole, children }) => {
-  const { isAuthenticated, currentRole, switchRole } = useAuth();
+  const { isAuthenticated, currentRole } = useAuth();
   const location = useLocation();
-
-  useEffect(() => {
-    if (isAuthenticated && currentRole !== allowedRole) {
-      switchRole(allowedRole);
-    }
-  }, [allowedRole, currentRole, isAuthenticated, switchRole]);
 
   if (!isAuthenticated) {
     return (
@@ -33,6 +27,11 @@ export const RoleRouteGuard: React.FC<RoleRouteGuardProps> = ({ allowedRole, chi
         replace 
       />
     );
+  }
+
+  // Enforce strict portal isolation: signed-in users stay inside their own role's pages
+  if (currentRole !== allowedRole) {
+    return <Navigate to={ROLE_DEFAULT_ROUTES[currentRole]} replace />;
   }
 
   return <>{children}</>;

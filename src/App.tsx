@@ -57,7 +57,7 @@ const MainLayout: React.FC = () => {
     setSelectedHeatmapCell({ schoolId, day });
   };
 
-  if (location.pathname === '/login') {
+  if (!isAuthenticated || location.pathname === '/login') {
     return (
       <Suspense fallback={<PageLoadingFallback />}>
         <LoginPage />

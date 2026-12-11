@@ -20,8 +20,43 @@ import {
   generateInventory, generateAuditLogs, generateNotifications
 } from '../data/seedData';
 import { INITIAL_BUDGET_LINES } from '../data/budgetData';
+import { apiClient } from './apiClient';
+
+const isBrowserRuntime = (): boolean =>
+  typeof window !== 'undefined' && typeof import.meta !== 'undefined' && import.meta.env?.MODE !== 'test';
+
+function syncInBackground(task: () => Promise<unknown>): void {
+  if (!isBrowserRuntime()) return;
+  task().catch((err) => {
+    console.warn('[storageService] Backend sync skipped or failed:', err?.message || err);
+  });
+}
 
 export class StorageService {
+  public async hydrateFromBackend(): Promise<boolean> {
+    if (!isBrowserRuntime()) return false;
+    try {
+      const data = await apiClient.bootstrap();
+      storageCore.clearCache();
+      if (data.schools) storageCore.safeWrite(STORAGE_KEYS.SCHOOLS, data.schools);
+      if (data.partners) storageCore.safeWrite(STORAGE_KEYS.PARTNERS, data.partners);
+      if (data.students) storageCore.safeWrite(STORAGE_KEYS.STUDENTS, data.students);
+      if (data.dailyLogs) storageCore.safeWrite(STORAGE_KEYS.DAILY_LOGS, data.dailyLogs);
+      if (data.soilSamples) storageCore.safeWrite(STORAGE_KEYS.SOIL_SAMPLES, data.soilSamples);
+      if (data.outreach) storageCore.safeWrite(STORAGE_KEYS.OUTREACH, data.outreach);
+      if (data.campaigns) storageCore.safeWrite(STORAGE_KEYS.CAMPAIGNS, data.campaigns);
+      if (data.budget) storageCore.safeWrite(STORAGE_KEYS.BUDGET, data.budget);
+      if (data.inventory) storageCore.safeWrite(STORAGE_KEYS.INVENTORY, data.inventory);
+      if (data.auditLogs) storageCore.safeWrite(STORAGE_KEYS.AUDIT_LOGS, data.auditLogs);
+      if (data.notifications) storageCore.safeWrite(STORAGE_KEYS.NOTIFICATIONS, data.notifications);
+      if (data.targets) storageCore.safeWrite(STORAGE_KEYS.TARGETS, data.targets);
+      storageCore.notify();
+      return true;
+    } catch (err) {
+      console.warn('[storageService] Could not hydrate from backend API, using local cache:', err);
+      return false;
+    }
+  }
   public init(): void {
     if (storageCore.getInitialized()) return;
     storageCore.setInitialized(true);
@@ -71,6 +106,7 @@ export class StorageService {
     storageCore.safeRemove(STORAGE_KEYS.DRAFT_DAILY_LOG);
 
     storageCore.notify();
+    syncInBackground(() => apiClient.resetDatabase());
   }
 
   public runMigrations(): void {
@@ -94,7 +130,9 @@ export class StorageService {
 
   public saveSchool(school: School): School {
     this.init();
-    return schoolStorage.saveSchool(school);
+    const saved = schoolStorage.saveSchool(school);
+    syncInBackground(() => apiClient.saveSchool(saved));
+    return saved;
   }
 
   // --- PARTNERS ---
@@ -110,7 +148,9 @@ export class StorageService {
 
   public savePartner(partner: Partner): Partner {
     this.init();
-    return partnerStorage.savePartner(partner);
+    const saved = partnerStorage.savePartner(partner);
+    syncInBackground(() => apiClient.savePartner(saved));
+    return saved;
   }
 
   // --- STUDENTS ---
@@ -126,20 +166,23 @@ export class StorageService {
 
   public saveStudent(student: Student): Student {
     this.init();
-    return studentStorage.saveStudent(student);
+    const saved = studentStorage.saveStudent(student);
+    syncInBackground(() => apiClient.saveStudent(saved));
+    return saved;
   }
 
   public issueCertificate(studentId: string, actorName: string = 'Arkashine Super Admin'): { success: boolean; message: string; student?: Student } {
     this.init();
     const res = studentStorage.issueCertificate(studentId, actorName);
     if (res.success && res.student) {
+      syncInBackground(() => apiClient.issueCertificate(studentId));
       this.addAuditLog({
         id: `AUD-${Date.now()}`,
         timestamp: new Date().toISOString(),
         actorName,
         actorRole: 'arkashine',
         action: 'CERTIFICATE_ISSUED',
-        details: `Issued Soil Partner Certificate ${res.student.certificateId} for ${res.student.name} (${res.student.rollNo})`,
+        details: `Issued Young Soil Scientist Certificate ${res.student.certificateId} for ${res.student.name} (${res.student.rollNo})`,
         schoolId: res.student.schoolId
       });
     }
@@ -148,7 +191,9 @@ export class StorageService {
 
   public bulkIssueEligibleCertificates(schoolId: string, actorName: string = 'Arkashine Super Admin'): { count: number; message: string } {
     this.init();
-    return studentStorage.bulkIssueEligibleCertificates(schoolId, actorName);
+    const res = studentStorage.bulkIssueEligibleCertificates(schoolId, actorName);
+    syncInBackground(() => apiClient.bulkIssueCertificates(schoolId, actorName));
+    return res;
   }
 
   public getStudentByVerificationHash(hash: string): { student: Student; school?: School } | null {
@@ -170,6 +215,7 @@ export class StorageService {
   public saveDailyLog(log: DailyLog, actorName: string = 'Faculty'): DailyLog {
     this.init();
     const saved = dailyLogStorage.saveDailyLog(log, actorName);
+    syncInBackground(() => apiClient.saveDailyLog(saved));
     this.addAuditLog({
       id: `AUD-${Date.now()}`,
       timestamp: new Date().toISOString(),
@@ -188,7 +234,9 @@ export class StorageService {
     attendanceMap: Record<string, 'present' | 'absent' | 'late'>
   ): { success: boolean; stats: { present: number; absent: number; late: number; rate: number } } {
     this.init();
-    return dailyLogStorage.saveAttendanceForDay(schoolId, dayNumber, attendanceMap);
+    const res = dailyLogStorage.saveAttendanceForDay(schoolId, dayNumber, attendanceMap);
+    syncInBackground(() => apiClient.saveAttendance(schoolId, dayNumber, attendanceMap));
+    return res;
   }
 
   public getDraftDailyLog(): Partial<DailyLog> | null {
@@ -214,7 +262,9 @@ export class StorageService {
 
   public saveSoilSample(sample: SoilSample): SoilSample {
     this.init();
-    return soilSampleStorage.saveSoilSample(sample);
+    const saved = soilSampleStorage.saveSoilSample(sample);
+    syncInBackground(() => apiClient.saveSoilSample(saved));
+    return saved;
   }
 
   // --- OUTREACH & CAMPAIGNS ---
@@ -225,7 +275,9 @@ export class StorageService {
 
   public saveFarmerOutreach(item: FarmerOutreach): FarmerOutreach {
     this.init();
-    return outreachStorage.saveFarmerOutreach(item);
+    const saved = outreachStorage.saveFarmerOutreach(item);
+    syncInBackground(() => apiClient.saveOutreach(saved));
+    return saved;
   }
 
   public getCampaigns(schoolId?: string): Campaign[] {
@@ -235,7 +287,9 @@ export class StorageService {
 
   public saveCampaign(item: Campaign): Campaign {
     this.init();
-    return outreachStorage.saveCampaign(item);
+    const saved = outreachStorage.saveCampaign(item);
+    syncInBackground(() => apiClient.saveCampaign(saved));
+    return saved;
   }
 
   // --- BUDGET & INVENTORY ---
@@ -246,7 +300,9 @@ export class StorageService {
 
   public saveBudgetLine(line: BudgetLine): BudgetLine {
     this.init();
-    return budgetInventoryStorage.saveBudgetLine(line);
+    const saved = budgetInventoryStorage.saveBudgetLine(line);
+    syncInBackground(() => apiClient.saveBudgetLine(saved));
+    return saved;
   }
 
   public getInventory(schoolId?: string): InventoryItem[] {
@@ -256,7 +312,9 @@ export class StorageService {
 
   public saveInventory(item: InventoryItem): InventoryItem {
     this.init();
-    return budgetInventoryStorage.saveInventory(item);
+    const saved = budgetInventoryStorage.saveInventory(item);
+    syncInBackground(() => apiClient.saveInventory(saved));
+    return saved;
   }
 
   public getProgramTargets(): ProgramTargets {
@@ -266,7 +324,9 @@ export class StorageService {
 
   public saveProgramTargets(targets: ProgramTargets): ProgramTargets {
     this.init();
-    return budgetInventoryStorage.saveProgramTargets(targets);
+    const saved = budgetInventoryStorage.saveProgramTargets(targets);
+    syncInBackground(() => apiClient.saveTargets(saved));
+    return saved;
   }
 
   // --- AUDIT & NOTIFICATIONS ---
@@ -277,7 +337,9 @@ export class StorageService {
 
   public addAuditLog(log: AuditLog): AuditLog {
     this.init();
-    return auditNotificationStorage.addAuditLog(log);
+    const saved = auditNotificationStorage.addAuditLog(log);
+    syncInBackground(() => apiClient.addAuditLog(saved));
+    return saved;
   }
 
   public getNotifications(role?: Role): NotificationItem[] {
@@ -288,6 +350,7 @@ export class StorageService {
   public markNotificationRead(id: string): void {
     this.init();
     auditNotificationStorage.markNotificationRead(id);
+    syncInBackground(() => apiClient.markNotificationRead(id));
   }
 
   // --- ELIGIBILITY & ENROLLMENT ---
