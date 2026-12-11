@@ -16,7 +16,12 @@ export class AuditNotificationStorage {
 
   public getNotifications(role?: Role): NotificationItem[] {
     const list = storageCore.safeParse<NotificationItem[]>(STORAGE_KEYS.NOTIFICATIONS, generateNotifications());
-    return role ? list.filter(n => n.roleScope.includes(role)) : list;
+    if (!role) return list;
+    return list.filter(n => {
+      if (Array.isArray(n.roleScope)) return n.roleScope.includes(role);
+      const legacyTarget = (n as unknown as { roleTarget?: string | null }).roleTarget;
+      return !legacyTarget || legacyTarget === role;
+    });
   }
 
   public markNotificationRead(id: string): void {

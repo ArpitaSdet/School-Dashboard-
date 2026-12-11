@@ -227,6 +227,8 @@ def audit_to_dict(a: AuditLogModel) -> dict[str, Any]:
 
 
 def notification_to_dict(n: NotificationModel) -> dict[str, Any]:
+    all_roles = ["arkashine", "partner", "principal", "faculty", "student"]
+    role_scope = [n.role_target] if n.role_target else all_roles
     return {
         "id": n.id,
         "title": n.title,
@@ -234,7 +236,7 @@ def notification_to_dict(n: NotificationModel) -> dict[str, Any]:
         "type": n.type,
         "timestamp": n.timestamp,
         "read": n.read,
-        "roleTarget": n.role_target,
+        "roleScope": role_scope,
     }
 
 
